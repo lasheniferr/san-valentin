@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>san valentín</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    .envelope {
+      width: 200px;
+      height: 130px;
+      background: #fff;
+      position: relative;
+      margin: 0 auto 20px;
+      border-radius: 5px;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-top: 65px solid #f8b5c1;
+      transform-origin: top;
+      transition: transform 0.8s;
+    }
+
+    .envelope.open::before {
+      transform: rotateX(180deg);
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #e63950;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 2s ease-out forwards;
+    }
+
+    @keyframes float {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-150px); }
+    }
+
+    .note {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 250px;
+      margin: 20px auto;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.5s;
+    }
+
+    .note.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .choices button {
+      margin: 5px;
+    }
+
+    .final {
+      font-size: 18px;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="envelope" id="envelope"></div>
+  <button id="openBtn">Abrir</button>
+
+  <div class="note" id="note">
+    <p><strong>Sarah, puedo ser tu San Valentín? 💖</strong></p>
+    <div class="choices">
+      <button class="yesBtn">Sí</button>
+      <button class="yesBtn">Sí (no tienes opción)</button>
+    </div>
+  </div>
+
+  <div class="final" id="finalText"></div>
+</div>
+
+<!-- 🎵 MÚSICA -->
+<audio id="music" src="videogames.mp3.mp3" loop></audio>
+
+<script>
+  const openBtn = document.getElementById("openBtn");
+  const envelope = document.getElementById("envelope");
+  const note = document.getElementById("note");
+  const yesBtns = document.querySelectorAll(".yesBtn");
+  const finalText = document.getElementById("finalText");
+  const music = document.getElementById("music");
+
+  openBtn.addEventListener("click", () => {
+    envelope.classList.add("open");
+    openBtn.style.display = "none";
+
+    // 🎶 Arranca Lana del Rey
+    music.volume = 0.5;
+    music.play();
+
+    createHearts();
+
+    setTimeout(() => {
+      note.classList.add("show");
+    }, 2000);
+  });
+
+  function createHearts() {
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+  }
+
+  yesBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      note.style.display = "none";
+      finalText.style.display = "block";
+      startCountdown();
+    });
+  });
+
+  function startCountdown() {
+    const targetDate = new Date("2026-02-09T00:00:00");
+
+    setInterval(() => {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        finalText.innerHTML = "¡Es hoyyy! 💕";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+      finalText.innerHTML = `Yay! 🎉 quedan <strong>${days} días y ${hours} horas</strong> para celebrarlo juntas 💞`;
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
